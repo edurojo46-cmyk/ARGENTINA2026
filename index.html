@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Argentina 2026 — El Libro que Escribe el Pueblo</title>
+  <meta name="description" content="Argentina 2026: un libro colectivo donde cada argentino escribe su historia. Voces reales de la crisis social y económica que transforma vidas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lato:wght@300;400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CURSOR PERSONALIZADO -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- PARTÍCULAS DE FONDO -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="nav-logo-text">Argentina 2026</span>
+        <span class="nav-logo-sub">El libro del pueblo</span>
+      </div>
+      <div class="nav-links">
+        <a href="#historias" class="nav-link" onclick="showSection('historias')">Historias</a>
+        <a href="#escribir" class="nav-link" onclick="showSection('escribir')">Escribir</a>
+        <a href="#about" class="nav-link" onclick="showSection('about')">El Libro</a>
+      </div>
+      <button class="nav-cta" onclick="showSection('escribir')">
+        <span>Contá tu historia</span>
+        <i class="icon-pen">✍</i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-text" aria-hidden="true">ARGENTINA</div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>Un libro que escribe el pueblo</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line title-line-1">Argentina</span>
+        <span class="title-line title-line-2">2026</span>
+        <span class="title-line title-line-3">Conciencia</span>
+      </h1>
+      <p class="hero-subtitle">
+        Aquí, cada historia es un capítulo.<br>
+        Cada vida, una voz que no se puede silenciar.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-stories">0</span>
+          <span class="stat-label">Historias</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-reads">0</span>
+          <span class="stat-label">Lecturas</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-provinces">0</span>
+          <span class="stat-label">Provincias</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showSection('escribir')">
+          <span>Escribir mi historia</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-ghost" onclick="showSection('historias')">
+          <span>Leer voces</span>
+        </button>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Desplazá</span>
+      <div class="scroll-line"></div>
+    </div>
+    <div class="hero-quote-floating" id="floating-quote">
+      <div class="fq-inner">
+        <p class="fq-text" id="fq-text">"El ajuste no son números. Son caras."</p>
+        <span class="fq-author" id="fq-author">— Un vecino de Rosario</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: HISTORIAS (LIBRO) -->
+  <section class="section stories-section" id="historias" style="display:none">
+    <div class="section-header">
+      <div class="section-eyebrow">
+        <span class="chapter-number">Capítulos</span>
+      </div>
+      <h2 class="section-title">Las Voces de <em>Argentina</em></h2>
+      <p class="section-subtitle">Cada historia aquí es real. Cada dolor, propio. Cada resistencia, colectiva.</p>
+
+      <!-- DECLARACIÓN SOLEMNE -->
+      <div class="declaracion-solemne">
+        <div class="declaracion-banda">
+          <div class="declaracion-linea-izq"></div>
+          <span class="declaracion-icono" aria-hidden="true">✦</span>
+          <div class="declaracion-linea-der"></div>
+        </div>
+
+        <div class="declaracion-titulo-bloque">
+          <p class="declaracion-categoria">Registro histórico del pueblo argentino</p>
+          <h3 class="declaracion-heading">
+            Historias de las víctimas del<br>
+            <em>Genocidio Social</em>
+          </h3>
+          <p class="declaracion-apodo">
+            también llamado
+            <strong>«el ajuste más grande del mundo»</strong>
+          </p>
+        </div>
+
+        <p class="declaracion-cuerpo">
+          Sufrido por el pueblo argentino en carne propia.<br>
+          En cada familia. En cada barrio. En cada cuerpo enfermo y en cada sueño postergado.
+        </p>
+
+        <div class="declaracion-memoria-bloque">
+          <div class="declaracion-vela" aria-hidden="true">
+            <span class="vela-llama">🕯</span>
+          </div>
+          <p class="declaracion-memoria-texto">
+            Que quede en la memoria de todos y todas.<br>
+            Por los seres queridos que hoy <em>sufren</em>.<br>
+            Y por los muchos que <em>ya no están.</em>
+          </p>
+        </div>
+
+        <p class="declaracion-justicia">
+          ✦&nbsp;&nbsp;Que haya <strong>Justicia Social</strong> y <strong>Reparación Histórica</strong>&nbsp;&nbsp;✦
+        </p>
+      </div>
+
+      <div class="stories-filters">
+        <button class="filter-btn active" data-filter="all" onclick="filterStories('all', this)">Todas</button>
+        <button class="filter-btn" data-filter="salud" onclick="filterStories('salud', this)">Salud</button>
+        <button class="filter-btn" data-filter="trabajo" onclick="filterStories('trabajo', this)">Trabajo</button>
+        <button class="filter-btn" data-filter="familia" onclick="filterStories('familia', this)">Familia</button>
+        <button class="filter-btn" data-filter="educacion" onclick="filterStories('educacion', this)">Educación</button>
+        <button class="filter-btn" data-filter="vivienda" onclick="filterStories('vivienda', this)">Vivienda</button>
+      </div>
+    </div>
+
+    <div class="stories-grid" id="stories-grid">
+      <!-- Historias se generan con JS -->
+    </div>
+
+    <div class="load-more-wrapper">
+      <button class="btn-load-more" id="load-more-btn" onclick="loadMoreStories()">
+        <span>Leer más historias</span>
+        <div class="load-more-line"></div>
+      </button>
+    </div>
+
+    <!-- BLOQUE: REPARACIÓN HISTÓRICA -->
+    <div class="reparacion-block">
+      <div class="reparacion-inner">
+
+        <div class="reparacion-ornament" aria-hidden="true">
+          <span class="rep-line"></span>
+          <span class="rep-symbol">✦</span>
+          <span class="rep-line"></span>
+        </div>
+
+        <p class="reparacion-overline">Por qué escribimos</p>
+
+        <h3 class="reparacion-title">
+          La memoria es<br>
+          <em>el primer acto de justicia</em>
+        </h3>
+
+        <div class="reparacion-body">
+          <p>
+            Hay momentos en la historia de un pueblo que la Historia oficial prefiere no recordar.<br>
+            Momentos en que el dolor fue demasiado grande y los responsables, demasiado poderosos.<br>
+            Momentos en que las cifras borraron los nombres, y los informes borraron los rostros.
+          </p>
+          <p>
+            Pero los pueblos que escriben su propio dolor no pueden ser borrados del todo.<br>
+            Cada historia aquí guardada es una prueba.<br>
+            No de culpas que hoy nadie reconoce,<br>
+            sino de vidas que existieron plenamente<br>
+            y que merecían —merecen— algo mejor.
+          </p>
+          <p>
+            Algún día —no sabemos cuándo, pero confiamos en que llegará—<br>
+            alguien leerá estas páginas y entenderá lo que pasó.<br>
+            Entenderá quiénes sufrieron y por qué.<br>
+            Entenderá qué se perdió:<br>
+            los negocios que no pudieron abrirse,<br>
+            los remedios que no pudieron comprarse,<br>
+            los hijos que se fueron sin querer irse,<br>
+            la dignidad que nadie tiene derecho a quitarle a nadie.
+          </p>
+          <p>
+            Y en ese momento, estas voces serán el testimonio más honesto que exista.<br>
+            No escrito por historiadores ni por jueces.<br>
+            Escrito por el pueblo.<br>
+            Por cada uno de ustedes.
+          </p>
+        </div>
+
+        <div class="reparacion-quote-block">
+          <blockquote class="reparacion-blockquote">
+            "Los que registran el presente<br>
+            le dan herramientas al futuro<br>
+            para que la reparación sea posible."
+          </blockquote>
+          <cite class="reparacion-cite">— Propósito de Argentina 2026</cite>
+        </div>
+
+        <div class="reparacion-footer-line">
+          <span class="rep-micro-text">
+            Cada historia enviada queda guardada como parte de un archivo histórico colectivo.<br>
+            Tu nombre no es obligatorio. Tu voz, sí.
+          </span>
+          <button class="btn-primary reparacion-cta" onclick="showSection('escribir')">
+            <span>Dejar mi testimonio</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MODAL DE HISTORIA COMPLETA -->
+  <div class="story-modal-overlay" id="story-modal" onclick="closeStoryModal(event)">
+    <div class="story-modal">
+      <button class="modal-close" onclick="closeStoryModal(null, true)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-chapter-tag" id="modal-chapter-tag">Capítulo 1</div>
+      <div class="modal-category-badge" id="modal-category-badge">Salud</div>
+      <h2 class="modal-title" id="modal-title">Título</h2>
+      <div class="modal-meta">
+        <span id="modal-author">Autor</span>
+        <span class="modal-meta-sep">·</span>
+        <span id="modal-location">Provincia</span>
+        <span class="modal-meta-sep">·</span>
+        <span id="modal-date">Fecha</span>
+      </div>
+      <div class="modal-content-area" id="modal-content-area">
+        <!-- contenido completo -->
+      </div>
+      <div class="modal-footer">
+        <button class="modal-react-btn" id="modal-heart-btn" onclick="toggleHeart(this)">
+          <span class="heart-icon">♥</span>
+          <span id="modal-heart-count">0</span>
+          <span>Te tocó el corazón</span>
+        </button>
+        <button class="modal-share-btn" onclick="shareStory()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          Compartir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: ESCRIBIR -->
+  <section class="section write-section" id="escribir" style="display:none">
+    <div class="write-container">
+      <div class="write-header">
+        <div class="write-ornament"></div>
+        <h2 class="write-title">Tu historia <em>importa</em></h2>
+        <p class="write-subtitle">
+          Este es tu espacio. No hace falta ser escritor. Solo hace falta ser honesto.<br>
+          Tu voz es el capítulo que falta en este libro.
+        </p>
+      </div>
+
+      <form class="write-form" id="write-form" onsubmit="submitStory(event)">
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label">Tu nombre <span class="label-optional">(o seudónimo)</span></label>
+            <input type="text" class="form-input" id="author-name" placeholder="Ej: María, Un vecino de Tucumán…" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Provincia</label>
+            <select class="form-input form-select" id="province" required>
+              <option value="">Seleccioná tu provincia</option>
+              <option>Buenos Aires</option>
+              <option>Ciudad de Buenos Aires</option>
+              <option>Catamarca</option>
+              <option>Chaco</option>
+              <option>Chubut</option>
+              <option>Córdoba</option>
+              <option>Corrientes</option>
+              <option>Entre Ríos</option>
+              <option>Formosa</option>
+              <option>Jujuy</option>
+              <option>La Pampa</option>
+              <option>La Rioja</option>
+              <option>Mendoza</option>
+              <option>Misiones</option>
+              <option>Neuquén</option>
+              <option>Río Negro</option>
+              <option>Salta</option>
+              <option>San Juan</option>
+              <option>San Luis</option>
+              <option>Santa Cruz</option>
+              <option>Santa Fe</option>
+              <option>Santiago del Estero</option>
+              <option>Tierra del Fuego</option>
+              <option>Tucumán</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label class="form-label">Email <span class="label-optional">(privado, no se publica)</span></label>
+            <div class="input-icon-wrap">
+              <svg class="input-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input type="email" class="form-input form-input-icon" id="author-email" placeholder="tu@email.com" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Edad <span class="label-optional">(opcional)</span></label>
+            <div class="input-icon-wrap">
+              <svg class="input-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <input type="number" class="form-input form-input-icon" id="author-age" placeholder="Ej: 42" min="5" max="110" autocomplete="off">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ciudad <span class="label-optional">(opcional)</span></label>
+            <div class="input-icon-wrap">
+              <svg class="input-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <input type="text" class="form-input form-input-icon" id="author-city" placeholder="Ej: Rosario, Córdoba…" autocomplete="address-level2">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label">Categoría</label>
+            <select class="form-input form-select" id="category" required>
+              <option value="">¿De qué trata tu historia?</option>
+              <option value="salud">Salud</option>
+              <option value="trabajo">Trabajo e ingresos</option>
+              <option value="familia">Familia y hogar</option>
+              <option value="educacion">Educación</option>
+              <option value="vivienda">Vivienda</option>
+              <option value="jubilados">Jubilados y pensionados</option>
+              <option value="comercio">Comercio y emprendimiento</option>
+              <option value="otro">Otra vivencia</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Título de tu historia</label>
+            <input type="text" class="form-input" id="story-title" placeholder="Un título que la nombre…" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            Tu historia
+            <span class="char-count" id="char-count">0 / 3000</span>
+          </label>
+          <div class="textarea-wrapper">
+            <textarea class="form-textarea" id="story-text" placeholder="Contá tu historia con libertad. Qué cambió en tu vida, qué perdiste, cómo resistís, cómo te afectó a vos o a tu familia…&#10;&#10;No hay forma incorrecta de escribirlo. Cada palabra tuya vale." maxlength="3000" oninput="updateCharCount(this)" required></textarea>
+            <div class="textarea-line-deco" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label label-optional-full">Una frase que resuma todo <span class="label-optional">(opcional)</span></label>
+          <input type="text" class="form-input" id="story-quote" placeholder="Ej: 'Hoy tengo que elegir entre el remedio o la comida'">
+        </div>
+
+        <div class="form-consent">
+          <label class="consent-label">
+            <input type="checkbox" id="consent-check" required>
+            <span class="consent-checkmark"></span>
+            <span class="consent-text">Entiendo que mi historia puede ser leída por otros y acepto que sea parte de este libro colectivo. Puedo usar un seudónimo para mantener mi privacidad.</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span class="submit-text">Publicar mi historia</span>
+            <div class="submit-loader" id="submit-loader"></div>
+            <svg class="submit-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="form-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+          Las historias son moderadas antes de publicarse para proteger la dignidad de cada persona.
+        </div>
+      </form>
+
+      <div class="write-success" id="write-success" style="display:none">
+        <div class="success-icon">✦</div>
+        <h3 class="success-title">Tu historia fue enviada</h3>
+        <p class="success-text">Gracias por tu valentía. Tu voz ya es parte de este libro. Será revisada y publicada en breve.</p>
+        <button class="btn-primary" onclick="resetForm()">Escribir otra historia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: ABOUT -->
+  <section class="section about-section" id="about" style="display:none">
+    <div class="about-container">
+      <div class="about-header">
+        <div class="about-ornament-num">§</div>
+        <h2 class="about-title">¿Qué es <em>Argentina 2026</em>?</h2>
+      </div>
+      <div class="about-content">
+        <div class="about-text-block">
+          <p class="about-lead">
+            Argentina atraviesa una crisis social profunda. El ajuste económico golpea a millones de personas que no aparecen en los gráficos ni en las cadenas nacionales.
+          </p>
+          <p>
+            Este es un espacio para que esas personas existan. Para que su dolor sea visible, su resistencia sea reconocida, y su historia sea parte de la memoria colectiva.
+          </p>
+          <p>
+            <strong>Argentina 2026</strong> es un libro que se escribe solo. Cada historia enviada es un capítulo nuevo. Juntos, estamos construyendo el documento más honesto de esta época.
+          </p>
+        </div>
+
+        <div class="about-values">
+          <div class="value-card">
+            <div class="value-icon">◈</div>
+            <h4>Dignidad</h4>
+            <p>Cada historia es tratada con respeto y cuidado editorial.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">◉</div>
+            <h4>Anonimato</h4>
+            <p>Podés escribir con seudónimo. Tu identidad es tuya.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">◎</div>
+            <h4>Memoria</h4>
+            <p>Estas voces quedan para la historia. No se silencian.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">◐</div>
+            <h4>Comunidad</h4>
+            <p>No estás solo. Acá, miles comparten lo que vivís.</p>
+          </div>
+        </div>
+
+        <div class="about-cta">
+          <button class="btn-primary" onclick="showSection('escribir')">
+            Escribir mi capítulo
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span>Argentina 2026</span>
+        <span class="footer-logo-sub">El libro que escribe el pueblo</span>
+      </div>
+      <p class="footer-quote">"Cuando los que padecen escriben, la historia cambia de manos."</p>
+      <div class="footer-links">
+        <a href="#" onclick="showSection('historias')">Historias</a>
+        <span>·</span>
+        <a href="#" onclick="showSection('escribir')">Escribir</a>
+        <span>·</span>
+        <a href="#" onclick="showSection('about')">El Libro</a>
+      </div>
+      <p class="footer-copy">Argentina, 2025 — Todos los derechos de cada voz pertenecen a quien la vivió.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
